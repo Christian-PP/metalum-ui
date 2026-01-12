@@ -14,6 +14,8 @@
       --border: rgba(255, 255, 255, 0.05);
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
+
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       background: radial-gradient(circle at top right, #001a14, #000 40%);
@@ -24,29 +26,142 @@
       justify-content: center;
       overflow: hidden;
     }
-    .container { display: flex; width: 1050px; max-width: 95%; height: 520px; gap: 24px; }
-    .panel { flex: 1.2; background: var(--card-bg); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: 24px; padding: 48px; display: flex; flex-direction: column; justify-content: center; }
-    .m-logo { background: var(--accent); color: #000; font-weight: 900; width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; border-radius: 10px; font-size: 22px; box-shadow: 0 0 20px rgba(0, 224, 163, 0.3); }
-    h1 { margin: 24px 0 0; font-size: 26px; font-weight: 800; }
+
+    .container {
+      display: flex;
+      width: 1050px;
+      max-width: 95%;
+      height: 520px;
+      gap: 24px;
+    }
+
+    /* Tarjeta Izquierda - Funcional */
+    .panel {
+      flex: 1.2;
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .m-logo {
+      background: var(--accent);
+      color: #000;
+      font-weight: 900;
+      width: 45px;
+      height: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      font-size: 22px;
+      box-shadow: 0 0 20px rgba(0, 224, 163, 0.3);
+    }
+
+    h1 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.5px; }
     .desc { color: var(--muted); line-height: 1.6; margin-bottom: 40px; font-size: 15px; }
-    .btn-main { background: var(--accent); color: #000; text-decoration: none; padding: 14px 28px; border-radius: 12px; font-weight: 700; transition: 0.3s; display: inline-block; }
-    .visual { flex: 1; background: var(--card-bg); border: 1px solid var(--border); border-radius: 24px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
-    .circle { width: 140px; height: 140px; background: linear-gradient(135deg, var(--accent), var(--accent2)); border-radius: 50%; filter: blur(1px); }
-    /* ... (resto de tus estilos de la captura) ... */
+
+    .actions { display: flex; align-items: center; gap: 24px; }
+    .btn-main {
+      background: var(--accent);
+      color: #000;
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-weight: 700;
+      transition: 0.3s;
+    }
+    .btn-main:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0, 224, 163, 0.2); }
+    .btn-link { color: var(--muted); text-decoration: none; font-size: 14px; border-bottom: 1px solid transparent; }
+    .btn-link:hover { color: #fff; border-bottom-color: var(--accent); }
+
+    /* Tarjeta Derecha - Visual */
+    .visual {
+      flex: 1;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .beta-tag { color: var(--muted); font-size: 12px; font-weight: 600; position: absolute; top: 40px; letter-spacing: 2px; }
+    
+    .circle {
+      width: 140px;
+      height: 140px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 50%;
+      margin-bottom: 20px;
+      filter: blur(1px);
+    }
+    .square {
+      width: 80px;
+      height: 80px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+    .curve-path {
+      position: absolute;
+      bottom: 80px;
+      width: 220px;
+      height: 110px;
+      border: 6px solid var(--accent);
+      border-radius: 50%;
+      border-bottom: 0; border-left: 0; border-right: 0;
+      opacity: 0.4;
+    }
+
+    .copyright { color: rgba(255,255,255,0.1); font-size: 10px; position: absolute; bottom: 30px; letter-spacing: 1px; }
+
+    @media (max-width: 850px) {
+      .container { flex-direction: column; height: auto; }
+      .visual { display: none; }
+    }
   </style>
 </head>
 <body>
+
   <div class="container">
     <div class="panel">
-      <div class="m-logo">M</div>
-      <h1>METALUM — Gestión</h1>
-      <p class="desc">Accede al ecosistema digital de METALUM. Control total sobre el registro de trabajos y optimización de costos industriales.</p>
-      <a href="#" class="btn-main">Explorar Demo (UI)</a>
+      <div class="brand">
+        <div class="m-logo">M</div>
+        <h1>METALUM — Gestión</h1>
+      </div>
+      <p class="desc">
+        Accede al ecosistema digital de METALUM. Control total sobre el registro de trabajos, trazabilidad de medidas y optimización de costos industriales.
+      </p>
+      
+      <div class="actions">
+        <a href="#" class="btn-main">Entrar al Panel</a>
+        <a href="#" class="btn-link">Ver Reportes</a>
+      </div>
     </div>
+
     <div class="visual">
+      <div class="beta-tag">BETA UI — METALUM</div>
       <div class="circle"></div>
-      <p style="color:var(--muted); font-size:10px; margin-top:20px;">© 2026 METALUM</p>
+      <div class="square"></div>
+      <div class="curve-path"></div>
+      <div class="copyright">© 2026 METALUM — MECÁNICA INDUSTRIAL</div>
     </div>
   </div>
+
 </body>
 </html>
